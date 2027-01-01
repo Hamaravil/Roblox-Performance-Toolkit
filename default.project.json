@@ -1,0 +1,12 @@
+{
+  "name": "RobloxPerformanceToolkit",
+  "tree": {
+    "$className": "DataModel",
+    "ReplicatedStorage": {
+      "$className": "ReplicatedStorage",
+      "PerformanceToolkit": {
+        "$path": "src/PerformanceToolkit"
+      }
+    }
+  }
+}
