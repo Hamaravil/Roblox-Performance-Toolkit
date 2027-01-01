@@ -4,19 +4,25 @@ local ReplicatedStorage = game:GetService("ReplicatedStorage")
 local Janitor = require(ReplicatedStorage.PerformanceToolkit.Utilities.Janitor)
 
 local janitor = Janitor.new()
-local folder = janitor:Add(Instance.new("Folder"))
-local cleanupCalled = false
+local folder = Instance.new("Folder")
+folder.Parent = workspace
+janitor:Add(folder)
 
+local signal = Instance.new("BindableEvent")
+local connection = signal.Event:Connect(function() end)
+janitor:Add(signal)
+janitor:Add(connection)
+
+local cleanupCalled = false
 janitor:Add(function()
     cleanupCalled = true
 end)
 
-assert(folder.Parent == nil, "Test folder should start unparented")
 janitor:Cleanup()
 
-assert(folder.Parent == nil, "Folder should remain unparented")
-assert(folder.Parent == nil and folder.Name == "Folder", "Folder reference should still be valid in this smoke test")
-assert(cleanupCalled, "Cleanup callback was not called")
+assert(folder.Parent == nil, "Janitor should destroy Instances")
+assert(connection.Connected == false, "Janitor should disconnect connections")
+assert(cleanupCalled, "Janitor should run cleanup callbacks")
 
 janitor:Cleanup() -- Must be safe to call more than once.
 print("[PASS] Janitor smoke test")
